@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>NEXUS Calculator PRO</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@14.8.1/lib/browser/math.js"></script>
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h1>NEXUS <span>PRO</span></h1>
+                <small>ADVANCED CALCULATION SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="system-status">
+            <span class="online-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <nav class="mode-navigation">
+        <button class="mode-btn active" data-mode="scientific">Scientific</button>
+        <button class="mode-btn" data-mode="programmer">Programmer</button>
+        <button class="mode-btn" data-mode="graph">Graphing</button>
+        <button class="mode-btn" data-mode="matrix">Matrices</button>
+    </nav>
+
+    <main>
+
+        <!-- SCIENTIFIC CALCULATOR -->
+        <section class="workspace mode-panel active" id="scientific">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">01 / SCIENTIFIC ENGINE</span>
+                    <h2>Scientific Calculator</h2>
+                </div>
+
+                <div class="angle-control">
+                    <button id="degreeBtn" class="active">DEG</button>
+                    <button id="radianBtn">RAD</button>
+                </div>
+            </div>
+
+            <div class="calculator-display">
+                <div id="expressionPreview" class="expression-preview">
+                    Ready for calculation
+                </div>
+
+                <input
+                    id="expression"
+                    class="main-display"
+                    value="0"
+                    aria-label="Calculator expression"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <div class="display-bottom">
+                    <span id="angleStatus">DEGREE MODE</span>
+                    <span id="memoryStatus">MEMORY EMPTY</span>
+                </div>
+            </div>
+
+            <div class="scientific-grid">
+                <button data-insert="sin(">sin</button>
+                <button data-insert="cos(">cos</button>
+                <button data-insert="tan(">tan</button>
+                <button data-insert="asin(">sin⁻¹</button>
+                <button data-insert="acos(">cos⁻¹</button>
+                <button data-insert="atan(">tan⁻¹</button>
+
+                <button data-insert="log(">log</button>
+                <button data-insert="ln(">ln</button>
+                <button data-insert="sqrt(">√</button>
+                <button data-insert="cbrt(">∛</button>
+                <button data-insert="^2">x²</button>
+                <button data-insert="^">xʸ</button>
+
+                <button data-insert="(">(</button>
+                <button data-insert=")">)</button>
+                <button data-insert="pi">π</button>
+                <button data-insert="e">e</button>
+                <button data-insert="!">n!</button>
+                <button data-insert="abs(">abs</button>
+            </div>
+
+            <div class="standard-grid">
+                <button class="utility" data-action="clear">AC</button>
+                <button class="utility" data-action="delete">DEL</button>
+                <button class="utility" data-insert="%">%</button>
+                <button class="operator" data-insert="/">÷</button>
+
+                <button data-insert="7">7</button>
+                <button data-insert="8">8</button>
+                <button data-insert="9">9</button>
+                <button class="operator" data-insert="*">×</button>
+
+                <button data-insert="4">4</button>
+                <button data-insert="5">5</button>
+                <button data-insert="6">6</button>
+                <button class="operator" data-insert="-">−</button>
+
+                <button data-insert="1">1</button>
+                <button data-insert="2">2</button>
+                <button data-insert="3">3</button>
+                <button class="operator" data-insert="+">+</button>
+
+                <button data-action="sign">+/−</button>
+                <button data-insert="0">0</button>
+                <button data-insert=".">.</button>
+                <button class="equals" data-action="calculate">=</button>
+            </div>
+
+            <div class="memory-toolbar">
+                <button data-memory="clear">MC</button>
+                <button data-memory="recall">MR</button>
+                <button data-memory="add">M+</button>
+                <button data-memory="subtract">M−</button>
+            </div>
+
+        </section>
+
+        <!-- PROGRAMMER CALCULATOR -->
+        <section class="workspace mode-panel" id="programmer">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">02 / NUMBER SYSTEM ENGINE</span>
+                    <h2>Programmer Calculator</h2>
+                </div>
+            </div>
+
+            <div class="programmer-input">
+                <label for="programmerInput">DECIMAL INPUT</label>
+                <input id="programmerInput" type="text" value="255"
+                       inputmode="numeric" spellcheck="false">
+
+                <div class="base-grid">
+                    <div class="base-card">
+                        <span>BINARY</span>
+                        <strong id="binaryValue">11111111</strong>
+                    </div>
+                    <div class="base-card">
+                        <span>OCTAL</span>
+                        <strong id="octalValue">377</strong>
+                    </div>
+                    <div class="base-card">
+                        <span>DECIMAL</span>
+                        <strong id="decimalValue">255</strong>
+                    </div>
+                    <div class="base-card">
+                        <span>HEXADECIMAL</span>
+                        <strong id="hexValue">FF</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>Bitwise Operations</h3>
+
+                <label for="bitwiseOperation">OPERATION</label>
+                <select id="bitwiseOperation">
+                    <option value="and">AND (&amp;)</option>
+                    <option value="or">OR (|)</option>
+                    <option value="xor">XOR (^)</option>
+                    <option value="left">LEFT SHIFT (&lt;&lt;)</option>
+                    <option value="right">RIGHT SHIFT (&gt;&gt;)</option>
+                    <option value="not">NOT (~)</option>
+                </select>
+
+                <div class="two-inputs">
+                    <div>
+                        <label for="bitA">VALUE A</label>
+                        <input id="bitA" value="12" inputmode="numeric">
+                    </div>
+                    <div id="bitBContainer">
+                        <label for="bitB">VALUE B</label>
+                        <input id="bitB" value="10" inputmode="numeric">
+                    </div>
+                </div>
+
+                <button id="bitwiseCalculate" class="primary-button">
+                    EXECUTE OPERATION
+                </button>
+
+                <div class="operation-result">
+                    <span>RESULT</span>
+                    <strong id="bitwiseResult">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- GRAPHING CALCULATOR -->
+        <section class="workspace mode-panel" id="graph">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">03 / VISUAL MATHEMATICS</span>
+                    <h2>Graphing Calculator</h2>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <label for="graphExpression">FUNCTION · y = f(x)</label>
+
+                <div class="graph-input-row">
+                    <input id="graphExpression" value="sin(x)" spellcheck="false">
+                    <button id="plotButton" class="primary-button">PLOT</button>
+                </div>
+
+                <div class="graph-options">
+                    <label>
+                        X MIN
+                        <input id="xMin" type="number" value="-10">
+                    </label>
+                    <label>
+                        X MAX
+                        <input id="xMax" type="number" value="10">
+                    </label>
+                </div>
+
+                <div class="graph-container">
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+
+                <div class="graph-readout">
+                    <span>COORDINATES</span>
+                    <strong id="coordinateReadout">Move over the graph</strong>
+                </div>
+
+                <p class="helper-text">
+                    Supported: sin(x), cos(x), x^2, sqrt(x), log(x), tan(x), and more.
+                    Trigonometry follows the selected angle mode.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- MATRIX CALCULATOR -->
+        <section class="workspace mode-panel" id="matrix">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">04 / LINEAR ALGEBRA</span>
+                    <h2>Matrix Laboratory</h2>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <label for="matrixOperation">MATRIX OPERATION</label>
+
+                <select id="matrixOperation">
+                    <option value="add">Addition (A + B)</option>
+                    <option value="subtract">Subtraction (A - B)</option>
+                    <option value="multiply">Multiplication (A × B)</option>
+                    <option value="detA">Determinant (A)</option>
+                    <option value="inverseA">Inverse (A)</option>
+                    <option value="transposeA">Transpose (A)</option>
+                </select>
+
+                <div class="matrix-inputs">
+                    <div>
+                        <label for="matrixA">MATRIX A</label>
+                        <textarea id="matrixA" rows="4">1,2
+3,4</textarea>
+                        <small>Separate columns with commas and rows with new lines.</small>
+                    </div>
+
+                    <div id="matrixBContainer">
+                        <label for="matrixB">MATRIX B</label>
+                        <textarea id="matrixB" rows="4">5,6
+7,8</textarea>
+                    </div>
+                </div>
+
+                <button id="matrixCalculate" class="primary-button">
+                    CALCULATE MATRIX
+                </button>
+
+                <div class="operation-result">
+                    <span>MATRIX RESULT</span>
+                    <pre id="matrixResult">Result will appear here.</pre>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SHARED HISTORY -->
+        <section class="history-section">
+            <div class="history-header">
+                <div>
+                    <span class="eyebrow">SESSION MEMORY</span>
+                    <h3>Calculation History</h3>
+                </div>
+                <button id="clearHistory">CLEAR ALL</button>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <p class="empty-history">Your calculations will appear here.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>NEXUS CALCULATOR PRO</span>
+        <span>PRECISION WITHOUT LIMITS</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
